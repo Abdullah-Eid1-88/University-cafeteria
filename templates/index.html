@@ -1,0 +1,303 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هتاكل</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      margin: 0;
+      background-color: #fff8f0;
+    }
+
+    header {
+      background-color: #b71c1c;
+      padding: 20px 0;
+      color: white;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .logo h1 {
+      font-size: 32px;
+      margin: 0;
+      color: #fff9c4;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    nav a.active,
+    nav a:hover {
+      background-color: #c62828;
+    }
+
+    .hero {
+      padding: 80px 0;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 28px;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: inline-block;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .section-title h2 {
+      text-align: center;
+      font-size: 28px;
+      color: #d84315;
+      margin-top: 40px;
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    .menu-item {
+      background-color: #fff3e0;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .order-summary, .order-section {
+      background-color: #fffde7;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .submit-btn {
+      background-color: #d32f2f;
+      color: white;
+      font-size: 16px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #b71c1c;
+    }
+
+    footer {
+      background-color: #3e2723;
+      color: #eee;
+      padding: 30px 0 10px;
+      margin-top: 50px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: space-between;
+    }
+
+    .footer-section h3 {
+      color: #fbc02d;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <h1>هـتـاگـل</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="{% url 'boards:index' %}" class="active">الرئيسية</a></li>
+          <li><a href="{% url 'boards:index' %}?category={{ drink_category_id }}">قسم المشاريب</a></li>
+          <li><a href="#food-section">قسم الطعام</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="hero" style="background-image: url('{% static 'img/background.png' %}'); background-size: cover; background-position: center;">
+        <div class="container">
+          <div class="hero-content">
+            <h1>كافيتيريا الجامعة – أكلنا على قد الإيد وبمزاج</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-title" id="food-section">
+          <h2>المنيو</h2>
+        </div>
+
+        <form method="get">
+          <label for="category">اختر الفئة:</label>
+          <select name="category" id="category" onchange="this.form.submit()">
+            <option value="">كل الفئات</option>
+            {% for category in categories %}
+              <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+          </select>
+        </form>
+
+        <form id="order-form" method="POST" action="{% url 'boards:index' %}">
+          {% csrf_token %}
+          <div class="menu-grid">
+            {% for item in menu_items %}
+              <div class="menu-item">
+                <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'img/food-1.webp' %}{% endif %}" alt="{{ item.name }}">
+                <h3>{{ item.name }} ({{ item.price }} EGP)</h3>
+                <p>{{ item.description }}</p>
+                <label>
+                  <input type="checkbox" name="selected_items[]" value="{{ item.id }}" onchange="updateOrderSummary()"> أضف للطلب
+                  <input type="number" name="quantity_{{ item.id }}" min="1" value="1" onchange="updateOrderSummary()" style="width: 60px; padding: 5px; margin-right: 10px;">
+                </label>
+              </div>
+            {% empty %}
+              <p>لا يوجد أصناف متاحة.</p>
+            {% endfor %}
+          </div>
+
+          <div class="order-summary">
+            <h3>ملخص الطلب</h3>
+            <ul id="selected-items"><li>لم يتم اختيار أصناف</li></ul>
+            <p><strong>السعر الكلي:</strong> <span id="total-price">0</span> EGP</p>
+          </div>
+
+          <div class="order-section">
+            <div class="form-group">
+              <label for="customer_name">اسم العميل:</label>
+              <input type="text" id="customer_name" name="customer_name" placeholder="اكتب اسمك بالكامل" required style="padding: 10px; width: 100%; border-radius: 8px;">
+            </div>
+            <button type="submit" class="submit-btn">أرسل الطلب</button>
+          </div>
+
+          <div id="order-response" style="margin-top: 15px; color: green;"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>هـتـاگـل</h3>
+          <p>كفيتيريا الجامعة… أكل طازة، طعم حلو وسعر مناسب للطلبة!</p>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <p>بني سويف - مصر</p>
+          <p>Phone: 01122091306</p>
+          <p>Email: htakol@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 هـتـاگـل - جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('order-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let formData = new FormData(this);
+      fetch(window.location.href, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'X-CSRFToken': '{{ csrf_token }}'
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.message) {
+          window.location.href = `{% url 'boards:order_confirmation' 0 %}`.replace('0', data.order_id);
+        } else {
+          document.getElementById('order-response').innerHTML = data.error;
+        }
+      })
+      .catch(error => {
+        document.getElementById('order-response').innerHTML = 'حدث خطأ: ' + error;
+      });
+    });
+
+    function updateOrderSummary() {
+      let total = 0;
+      let selectedItems = '';
+      document.querySelectorAll('input[name="selected_items[]"]:checked').forEach(checkbox => {
+        const itemId = checkbox.value;
+        const quantity = parseInt(document.querySelector(`input[name="quantity_${itemId}"]`).value) || 1;
+        const itemName = checkbox.closest('.menu-item').querySelector('h3').textContent;
+        const price = parseFloat(itemName.match(/\((\d+\.?\d*)\s*EGP\)/)[1]);
+        const subtotal = price * quantity;
+        total += subtotal;
+        selectedItems += `<li>${quantity} x ${itemName} - ${subtotal} EGP</li>`;
+      });
+      document.getElementById('selected-items').innerHTML = selectedItems || '<li>لم يتم اختيار أصناف</li>';
+      document.getElementById('total-price').textContent = total.toFixed(2);
+    }
+  </script>
+</body>
+</html>

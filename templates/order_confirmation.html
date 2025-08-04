@@ -1,0 +1,291 @@
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الطلب - ه‌ت‌اگ‌ل</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            direction: rtl;
+            text-align: right;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 32px;
+            margin: 0;
+        }
+        .order-details {
+            margin-bottom: 20px;
+        }
+        .order-details h2 {
+            color: #333;
+            font-size: 24px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .order-details p {
+            font-size: 16px;
+            color: #666;
+            margin: 10px 0;
+        }
+        .order-items {
+            list-style: none;
+            padding: 0;
+        }
+        .order-items li {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .total {
+            font-size: 18px;
+            font-weight: 600;
+            color: #28a745;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+        .status {
+            color: #dc3545;
+            font-weight: 500;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>هتاكل</h1>
+            <p>تأكيد الطلب</p>
+        </div>
+        <div class="order-details">
+            <h2>شكرًا لك، {{ order.customer_name }}</h2>
+            <p>طلبك رقم {{ order.id }} تم تسجيله بنجاح في {{ order.created_at|date:"Y-m-d H:i" }}.</p>
+            <h2>تفاصيل الطلب</h2>
+            <ul class="order-items">
+                {% for item in order.orderitem_set.all %}
+                    <li>
+                        <span>{{ item.quantity }} × {{ item.menu_item.name }}</span>
+                        <span>{{ item.subtotal }} EGP</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="total">
+                <strong>السعر الكلي:</strong> {{ order.total_price }} EGP
+            </div>
+            <div class="status">
+                <strong>الحالة:</strong> {{ order.status }}
+            </div>
+        </div>
+        <a href="{% url 'boards:index' %}" class="btn">عودة إلى المنيو</a>
+        <div class="footer">
+            <p>&copy; 2025 ه‌ت‌اگ‌ل: جميع الحقوق محفوظة</p>
+        </div>
+    </div>
+</body>
+</html> {% endcomment %}
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الطلب - هـتـاگـل</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            text-align: right;
+            background-color: #fff8f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            color: #b71c1c;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .order-details {
+            margin-bottom: 25px;
+        }
+
+        .order-details h2 {
+            color: #d84315;
+            font-size: 22px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #fbc02d;
+            padding-bottom: 5px;
+        }
+
+        .order-details p {
+            font-size: 16px;
+            color: #444;
+            margin: 10px 0;
+        }
+
+        .order-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .order-items li {
+            background-color: #fff3e0;
+            padding: 12px 15px;
+            margin: 6px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: 700;
+            color: #388e3c;
+            margin-top: 25px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .status {
+            color: #e53935;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 12px 35px;
+            background-color: #d32f2f;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b71c1c;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>هـتـاگـل</h1>
+            <p>تم تأكيد طلبك بنجاح</p>
+        </div>
+        <div class="order-details">
+            <h2>شكرًا لك، {{ order.customer_name }}</h2>
+            <p>رقم الطلب: <strong>{{ order.id }}</strong></p>
+            <p>تاريخ الطلب: {{ order.created_at|date:"Y-m-d H:i" }}</p>
+
+            <h2>تفاصيل الطلب:</h2>
+            <ul class="order-items">
+                {% for item in order.orderitem_set.all %}
+                    <li>
+                        <span>{{ item.quantity }} × {{ item.menu_item.name }}</span>
+                        <span>{{ item.subtotal }} EGP</span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="total">
+                المجموع الكلي: {{ order.total_price }} EGP
+            </div>
+
+            <div class="status">
+                الحالة: {{ order.status }}
+            </div>
+        </div>
+
+        <a href="{% url 'boards:index' %}" class="btn">العودة إلى المنيو</a>
+
+        <div class="footer">
+            &copy; 2025 هـتـاگـل - جميع الحقوق محفوظة
+        </div>
+    </div>
+</body>
+</html>
